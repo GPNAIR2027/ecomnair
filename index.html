@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcomNair — Real-Time E-Commerce Command Center (creator Girish P Nair)</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-ink: #ffffff;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header.app-header {
+      background: #0b1324;
+      color: #f8fafc;
+      padding: 16px 22px;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-block h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+    }
+    .badge-ok {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(134, 239, 172, 0.35);
+    }
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .company-line {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    button.btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: var(--primary);
+    }
+    button.btn-primary:hover { background: #1e40af; }
+    button.btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    button.btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.16); }
+    button.btn-sm { padding: 4px 8px; font-size: 0.78rem; border-radius: 6px; }
+    button.btn-danger { color: var(--bad); border-color: #fecaca; background: #fff5f5; }
+    button.btn-danger:hover { background: #fee2e2; }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 22px 48px;
+    }
+    .identity-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+    .kpi-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi-value {
+      font-size: 1.42rem;
+      font-weight: 800;
+      margin: 4px 0;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .kpi-link-hint {
+      margin-top: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .card-desc {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: #fff;
+    }
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fafc; }
+    tr.row-highlight td {
+      background: #fef9c3 !important;
+      transition: background 0.6s ease;
+    }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover td { background: #eff6ff; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .status-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .chip-ok { background: var(--ok-bg); color: var(--ok); }
+    .chip-warn { background: var(--warn-bg); color: var(--warn); }
+    .chip-bad { background: var(--bad-bg); color: var(--bad); }
+    .chip-info { background: var(--primary-soft); color: var(--primary); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e3a8a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; }
+    code.inline-code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    pre.code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    .svg-clickable { cursor: pointer; }
+    .svg-clickable:hover { opacity: 0.86; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1>
+          <span id="hdrAppName">EcomNair</span>
+          <span class="badge-pill" id="hdrCompanyBadge">Givini Trading Company</span>
+          <span class="badge-pill badge-ok" id="hdrSyncBadge">Local + Multi-Tab Sync Ready</span>
+        </h1>
+        <p class="subtitle" id="hdrSubtitle">Real-Time E-Commerce Command Center (creator Girish P Nair)</p>
+        <div class="company-line">
+          <span>Brands: <strong id="hdrBrandsText">BuenoVida, Storia</strong></span>
+          <span>•</span>
+          <span>Final Stock Source: <strong>All-Platform Ledger Closing Stock</strong></span>
+          <span>•</span>
+          <span>Share Link: <code class="inline-code" id="hdrShareUrl">https://ecomnair.app/girishpnair</code></span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost-dark btn-sm" onclick="copyShareLink()">Copy Share Link</button>
+        <button class="btn-ghost-dark btn-sm" onclick="openModal('syncModal')">Firebase &amp; SP-API Sync</button>
+        <button class="btn-ghost-dark btn-sm" onclick="openCsvModal()">Import CSV</button>
+        <button class="btn-ghost-dark btn-sm" onclick="exportActiveTabCSV()">Export CSV</button>
+        <button class="btn-primary btn-sm" onclick="exportAllExcel()">Export Excel (.xls)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="identity-bar" aria-label="Company and Brand Identity Settings">
+      <div class="field-group">
+        <label for="inpCompanyName">Company Name (Manual Rename)</label>
+        <input id="inpCompanyName" type="text" value="Givini Trading Company" oninput="updateIdentityFromInputs()" />
+      </div>
+      <div class="field-group">
+        <label for="inpBrands">Brand Names (Comma Separated)</label>
+        <input id="inpBrands" type="text" value="BuenoVida, Storia" oninput="updateIdentityFromInputs()" />
+      </div>
+      <div class="field-group">
+        <label for="inpShareSlug">Workspace / Share Handle</label>
+        <input id="inpShareSlug" type="text" value="girishpnair" oninput="updateIdentityFromInputs()" />
+      </div>
+      <div class="field-group">
+        <label for="selBrandFilter">Dashboard Brand Filter</label>
+        <select id="selBrandFilter" onchange="renderAll()">
+          <option value="ALL">All Brands</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="banner">
+      <div>
+        <strong>Final Stock Rule Active:</strong> <strong>All-Platform Ledger Closing Stock</strong> is treated as the single source of truth for Final Stock, DOI, and Inventory Value. Clicking any KPI card, fulfillment mode, SKU row, or chart bar jumps directly to the underlying tab and filtered record.
+      </div>
+      <div id="syncStatusText" style="font-weight:700;">Storage: Browser Local + BroadcastChannel</div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">1. CEO Dashboard</button>
+      <button class="tab-btn" data-tab="sku-master" onclick="switchTab('sku-master')">2. SKU Master</button>
+      <button class="tab-btn" data-tab="ledger" onclick="switchTab('ledger')">3. All-Platform Ledger</button>
+      <button class="tab-btn" data-tab="search-terms" onclick="switchTab('search-terms')">4. Search Term Actions</button>
+      <button class="tab-btn" data-tab="ad-spend" onclick="switchTab('ad-spend')">5. Ad Spend &amp; Recharge</button>
+    </nav>
+
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Sales &amp; Final Closing Stock by SKU</h2>
+              <p class="card-desc">Click any SKU bar or legend item to jump to All-Platform Ledger for that SKU.</p>
+            </div>
+          </div>
+          <div id="chartSalesStock"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Final Closing Stock by Fulfillment Mode</h2>
+              <p class="card-desc">Click a fulfillment mode bar/row to filter SKU Master by that fulfillment mode.</p>
+            </div>
+          </div>
+          <div id="chartFulfillment"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">SKU Profitability, ACOS &amp; Final Stock Watchlist</h2>
+            <p class="card-desc">Click any SKU row to open SKU Master highlighted on that SKU. Final Stock comes from All-Platform Ledger Closing Stock.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tblWatchlist">
+            <thead>
+              <tr>
+                <th>SKU Code</th>
+                <th>Product Name</th>
+                <th>Brand</th>
+                <th>Fulfillment Mode</th>
+                <th class="num">Final Stock (Ledger)</th>
+                <th class="num">Total Sales (₹)</th>
+                <th class="num">Net Profit / SKU (₹)</th>
+                <th class="num">Margin %</th>
+                <th class="num">Actual ACOS %</th>
+                <th class="num">Break-Even ACOS %</th>
+                <th>Action Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-sku-master" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">SKU Master &amp; Unit Economics</h2>
+            <p class="card-desc">Final Stock reflects All-Platform Ledger Closing Stock. Variance shows Ledger Closing minus legacy SKU snapshot.</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-primary btn-sm" onclick="addSkuRow()">+ Add SKU Row</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="skuSearch" type="text" placeholder="Search SKU, name, brand..." oninput="renderSkuMaster()" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;" />
+            <select id="skuModeFilter" onchange="renderSkuMaster()" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+              <option value="ALL">All Fulfillment Modes</option>
+              <option value="FBA Only">FBA Only</option>
+              <option value="FBA + Easy Ship">FBA + Easy Ship</option>
+              <option value="Easy Ship Only">Easy Ship Only</option>
+            </select>
+            <button class="btn-sm" onclick="clearDrillFilters()">Clear Filter</button>
+          </div>
+          <div id="skuFilterBadge" style="font-size:0.8rem;font-weight:700;color:var(--primary);"></div>
+        </div>
+        <div class="table-wrap">
+          <table id="tblSkuMaster">
+            <thead>
+              <tr>
+                <th>SKU Code</th>
+                <th>Product Name</th>
+                <th>Brand</th>
+                <th>Fulfillment Mode</th>
+                <th class="num">Unit Cost (₹)</th>
+                <th class="num">Selling Price (₹)</th>
+                <th class="num">FBA/ES Fee (₹)</th>
+                <th class="num">Ship Fee (₹)</th>
+                <th class="num">RTO %</th>
+                <th class="num">Ad Spend (₹)</th>
+                <th class="num">Ad Sales (₹)</th>
+                <th class="num">Total Sales (₹)</th>
+                <th class="num">Final Stock (Ledger)</th>
+                <th class="num">Snapshot Diff</th>
+                <th class="num">Net Margin %</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-ledger" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">All-Platform Inventory Ledger (Primary Final Stock Source)</h2>
+            <p class="card-desc">Closing Stock = Opening + Stock In (+) − Sales Out + RTO In (+) − Damaged (−) − Reserved (−). Drives Final Stock across EcomNair.</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-primary btn-sm" onclick="addLedgerRow()">+ Add Ledger Row</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="ledgerSearch" type="text" placeholder="Search SKU, product, platform..." oninput="renderLedger()" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;" />
+            <button class="btn-sm" onclick="clearDrillFilters()">Clear Filter</button>
+          </div>
+          <div id="ledgerTotalSummary" style="font-size:0.84rem;font-weight:800;color:var(--ok);"></div>
+        </div>
+        <div class="table-wrap">
+          <table id="tblLedger">
+            <thead>
+              <tr>
+                <th>SKU Code</th>
+                <th>Product Name</th>
+                <th>Platform(s)</th>
+                <th class="num">Opening</th>
+                <th class="num">Stock In (+)</th>
+                <th class="num">Sales Out</th>
+                <th class="num">RTO In (+)</th>
+                <th class="num">Damaged (−)</th>
+                <th class="num">Reserved (−)</th>
+                <th class="num">Closing Stock (Final)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-search-terms" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Search Term Actions &amp; Bid Optimization</h2>
+            <p class="card-desc">Track search term CTR/CVR efficiency, ACOS, and exact scaling or negative keyword actions.</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-primary btn-sm" onclick="addSearchTermRow()">+ Add Search Term</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tblSearchTerms">
+            <thead>
+              <tr>
+                <th>SKU Code</th>
+                <th>Search Term</th>
+                <th>Campaign</th>
+                <th>Match Type</th>
+                <th class="num">Clicks</th>
+                <th class="num">Orders</th>
+                <th class="num">Spend (₹)</th>
+                <th class="num">Sales (₹)</th>
+                <th class="num">ACOS %</th>
+                <th>Recommended Action</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-ad-spend" class="tab-panel">
+      <div class="kpi-grid" id="adWalletKpis"></div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Ad Wallet Recharges &amp; Spend Ledger</h2>
+            <p class="card-desc">Monitor recharges, total SKU ad spend burn, and remaining ad wallet balance.</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-primary btn-sm" onclick="addAdRechargeRow()">+ Add Recharge Entry</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tblAdRecharge">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Channel / Wallet</th>
+                <th>Reference ID</th>
+                <th>Entry Type</th>
+                <th class="num">Amount (₹)</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="csvModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Import CSV Data into EcomNair</h3>
+        <button class="btn-sm" onclick="closeModal('csvModal')">Close</button>
+      </div>
+      <p class="card-desc">Select target dataset and upload or paste CSV rows. Preview rows before applying.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;">
+        <select id="csvTargetType" onchange="previewCsvText()" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+          <option value="skus">SKU Master</option>
+          <option value="ledger">All-Platform Ledger</option>
+          <option value="searchTerms">Search Term Actions</option>
+          <option value="adRecharges">Ad Spend &amp; Recharge</option>
+        </select>
+        <input type="file" id="csvFileInput" accept=".csv,text/csv" onchange="handleCsvFile(event)" />
+      </div>
+      <textarea id="csvRawInput" rows="5" oninput="previewCsvText()" placeholder="Paste CSV content here..." style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;"></textarea>
+      <div id="csvPreviewBox" style="margin-top:10px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button onclick="closeModal('csvModal')">Cancel</button>
+        <button class="btn-primary" onclick="applyCsvImport()">Apply Imported Rows</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Firebase Cloud Sync &amp; Amazon SP-API Bridge</h3>
+        <button class="btn-sm" onclick="closeModal('syncModal')">Close</button>
+      </div>
+      <h4 style="margin:6px 0;">1. Firebase / Firestore Live Cloud Sync (Free Spark Plan Compatible)</h4>
+      <p class="card-desc">Paste your Firebase Web App config JSON (apiKey, projectId, appId, etc.) to sync across devices/team members via Firestore.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;">
+        <div class="field-group">
+          <label>Firestore Collection</label>
+          <input id="fbCollection" type="text" value="ecomnair_workspaces" />
+        </div>
+        <div class="field-group">
+          <label>Workspace Document ID</label>
+          <input id="fbDocId" type="text" value="girishpnair" />
+        </div>
+      </div>
+      <textarea id="fbConfigInput" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;"></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <button class="btn-primary btn-sm" onclick="saveFirebaseConfig()">Save &amp; Connect Firestore</button>
+        <button class="btn-sm" onclick="copyFirestoreRules()">Copy Firestore Security Rules</button>
+      </div>
+      <pre class="code-box" id="firestoreRulesBox">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /ecomnair_workspaces/{docId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</pre>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+      <h4 style="margin:6px 0;">2. Amazon SP-API / Seller Central Sync Payload Simulator</h4>
+      <p class="card-desc">Configure Seller Central endpoint/marketplace or test ingesting live order &amp; stock deltas into EcomNair.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:8px 0;">
+        <div class="field-group">
+          <label>SP-API Endpoint</label>
+          <input id="spEndpoint" type="text" value="https://sellingpartnerapi-eu.amazon.com" />
+        </div>
+        <div class="field-group">
+          <label>Marketplace ID</label>
+          <input id="spMarketplace" type="text" value="A21TJRUUN4KGV" />
+        </div>
+        <div class="field-group">
+          <label>Seller ID</label>
+          <input id="spSellerId" type="text" value="A3GIVININAIREX" />
+        </div>
+      </div>
+      <textarea id="spPayloadInput" rows="4" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;">[{"sku":"BV-LB-SINGLE","salesOutDelta":5,"stockInDelta":0,"adSpendDelta":250,"adSalesDelta":1800,"totalSalesDelta":3750}]</textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+        <button class="btn-primary btn-sm" onclick="applySpApiPayload()">Ingest SP-API Delta Payload</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const SEED_DATA = {
+  "meta": {
+    "appName": "EcomNair",
+    "subtitle": "Real-Time E-Commerce Command Center (creator Girish P Nair)",
+    "companyName": "Givini Trading Company",
+    "brands": [
+      "BuenoVida",
+      "Storia"
+    ],
+    "shareSlug": "girishpnair",
+    "shareUrl": "https://ecomnair.app/girishpnair",
+    "primaryStockSource": "ledger_closing"
+  },
+  "skus": [
+    {
+      "sku": "BV-LB-SINGLE",
+      "name": "BuenoVida Insulated Lunch Bag (Single)",
+      "brand": "BuenoVida",
+      "mode": "FBA Only",
+      "unitCost": 320,
+      "sellingPrice": 749,
+      "fbaFee": 72,
+      "shippingFee": 50,
+      "rtoPct": 9.5,
+      "adSpend": 1840,
+      "adSales": 14250,
+      "totalSales": 16500,
+      "legacyTotalStock": 140,
+      "syncMode": "ledger_primary"
+    },
+    {
+      "sku": "BV-LB-COMBO2",
+      "name": "BuenoVida Insulated Lunch Bag (Pack of 2)",
+      "brand": "BuenoVida",
+      "mode": "FBA + Easy Ship",
+      "unitCost": 590,
+      "sellingPrice": 1299,
+      "fbaFee": 95,
+      "shippingFee": 65,
+      "rtoPct": 8.0,
+      "adSpend": 1120,
+      "adSales": 9600,
+      "totalSales": 28000,
+      "legacyTotalStock": 210,
+      "syncMode": "ledger_primary"
+    },
+    {
+      "sku": "BV-SR-SINGLE",
+      "name": "BuenoVida 4-Layer Bamboo/Ply Rack (Single)",
+      "brand": "BuenoVida",
+      "mode": "Easy Ship Only",
+      "unitCost": 680,
+      "sellingPrice": 1499,
+      "fbaFee": 110,
+      "shippingFee": 85,
+      "rtoPct": 11.0,
+      "adSpend": 2950,
+      "adSales": 14312,
+      "totalSales": 39000,
+      "legacyTotalStock": 65,
+      "syncMode": "ledger_primary"
+    },
+    {
+      "sku": "ST-SHK-SINGLE",
+      "name": "Storia Shake Single Bottle (200ml)",
+      "brand": "Storia",
+      "mode": "FBA Only",
+      "unitCost": 34,
+      "sellingPrice": 75,
+      "fbaFee": 14,
+      "shippingFee": 12,
+      "rtoPct": 6.5,
+      "adSpend": 1490,
+      "adSales": 4200,
+      "totalSales": 14500,
+      "legacyTotalStock": 520,
+      "syncMode": "ledger_primary"
+    },
+    {
+      "sku": "ST-SHK-COMBO6",
+      "name": "Storia Shake Pack of 6 (200ml x 6)",
+      "brand": "Storia",
+      "mode": "FBA + Easy Ship",
+      "unitCost": 192,
+      "sellingPrice": 420,
+      "fbaFee": 38,
+      "shippingFee": 32,
+      "rtoPct": 7.0,
+      "adSpend": 2680,
+      "adSales": 25200,
+      "totalSales": 62000,
+      "legacyTotalStock": 310,
+      "syncMode": "ledger_primary"
+    },
+    {
+      "sku": "ST-CC-COMBO6",
+      "name": "Storia Tender Coconut Water (Pack of 6)",
+      "brand": "Storia",
+      "mode": "Easy Ship Only",
+      "unitCost": 180,
+      "sellingPrice": 399,
+      "fbaFee": 36,
+      "shippingFee": 30,
+      "rtoPct": 7.5,
+      "adSpend": 820,
+      "adSales": 3200,
+      "totalSales": 24000,
+      "legacyTotalStock": 185,
+      "syncMode": "ledger_primary"
+    },
+    {
+      "sku": "BV-DF-COMBO500",
+      "name": "BuenoVida Dry Fruits Combo (500g)",
+      "brand": "BuenoVida",
+      "mode": "FBA + Easy Ship",
+      "unitCost": 410,
+      "sellingPrice": 899,
+      "fbaFee": 68,
+      "shippingFee": 48,
+      "rtoPct": 8.5,
+      "adSpend": 1600,
+      "adSales": 10400,
+      "totalSales": 26000,
+      "legacyTotalStock": 120,
+      "syncMode": "ledger_primary"
+    }
+  ],
+  "ledger": [
+    {
+      "sku": "BV-LB-SINGLE",
+      "name": "BuenoVida Insulated Lunch Bag (Single)",
+      "platforms": "Amazon FBA + Easy Ship",
+      "opening": 180,
+      "stockIn": 190,
+      "salesOut": 214,
+      "rtoIn": 12,
+      "damaged": 4,
+      "reserved": 10,
+      "closing": 154
+    },
+    {
+      "sku": "BV-LB-COMBO2",
+      "name": "BuenoVida Insulated Lunch Bag (Pack of 2)",
+      "platforms": "Amazon FBA + Easy Ship + D2C",
+      "opening": 220,
+      "stockIn": 200,
+      "salesOut": 195,
+      "rtoIn": 8,
+      "damaged": 2,
+      "reserved": 13,
+      "closing": 218
+    },
+    {
+      "sku": "BV-SR-SINGLE",
+      "name": "BuenoVida 4-Layer Bamboo/Ply Rack (Single)",
+      "platforms": "Amazon Easy Ship",
+      "opening": 90,
+      "stockIn": 40,
+      "salesOut": 54,
+      "rtoIn": 6,
+      "damaged": 5,
+      "reserved": 11,
+      "closing": 66
+    },
+    {
+      "sku": "ST-SHK-SINGLE",
+      "name": "Storia Shake Single Bottle (200ml)",
+      "platforms": "Amazon FBA + Quick Comm",
+      "opening": 650,
+      "stockIn": 450,
+      "salesOut": 585,
+      "rtoIn": 15,
+      "damaged": 8,
+      "reserved": 17,
+      "closing": 505
+    },
+    {
+      "sku": "ST-SHK-COMBO6",
+      "name": "Storia Shake Pack of 6 (200ml x 6)",
+      "platforms": "Amazon FBA + Easy Ship",
+      "opening": 420,
+      "stockIn": 220,
+      "salesOut": 411,
+      "rtoIn": 14,
+      "damaged": 5,
+      "reserved": 18,
+      "closing": 220
+    },
+    {
+      "sku": "ST-CC-COMBO6",
+      "name": "Storia Tender Coconut Water (Pack of 6)",
+      "platforms": "Amazon Easy Ship + D2C",
+      "opening": 210,
+      "stockIn": 170,
+      "salesOut": 180,
+      "rtoIn": 6,
+      "damaged": 3,
+      "reserved": 18,
+      "closing": 185
+    },
+    {
+      "sku": "BV-DF-COMBO500",
+      "name": "BuenoVida Dry Fruits Combo (500g)",
+      "platforms": "Amazon FBA + Easy Ship",
+      "opening": 150,
+      "stockIn": 100,
+      "salesOut": 120,
+      "rtoIn": 7,
+      "damaged": 2,
+      "reserved": 15,
+      "closing": 120
+    }
+  ],
+  "searchTerms": [
+    {
+      "sku": "BV-LB-SINGLE",
+      "term": "insulated lunch bag for office",
+      "campaign": "SP | BV Lunch Bag Exact",
+      "match": "Exact",
+      "clicks": 148,
+      "orders": 19,
+      "spend": 1840,
+      "sales": 14250,
+      "action": "Scale Bid +15%"
+    },
+    {
+      "sku": "BV-LB-COMBO2",
+      "term": "lunch bag set of 2",
+      "campaign": "SP | BV Combo Auto",
+      "match": "Phrase",
+      "clicks": 92,
+      "orders": 8,
+      "spend": 1120,
+      "sales": 9600,
+      "action": "Move to Exact"
+    },
+    {
+      "sku": "BV-SR-SINGLE",
+      "term": "4 layer storage rack for kitchen",
+      "campaign": "SP | BV Rack Broad",
+      "match": "Broad",
+      "clicks": 210,
+      "orders": 14,
+      "spend": 2950,
+      "sales": 14312,
+      "action": "Cap Bid / Negate Junk"
+    },
+    {
+      "sku": "ST-SHK-SINGLE",
+      "term": "cold coffee shake bottle",
+      "campaign": "SP | Storia Shake Exact",
+      "match": "Exact",
+      "clicks": 135,
+      "orders": 6,
+      "spend": 1490,
+      "sales": 4200,
+      "action": "Pause / Lower Bid"
+    },
+    {
+      "sku": "ST-SHK-COMBO6",
+      "term": "storia shake pack of 6",
+      "campaign": "SP | Storia Combo Exact",
+      "match": "Exact",
+      "clicks": 265,
+      "orders": 32,
+      "spend": 2680,
+      "sales": 25200,
+      "action": "Scale Budget +20%"
+    },
+    {
+      "sku": "ST-CC-COMBO6",
+      "term": "tender coconut water pack of 6",
+      "campaign": "SP | Storia Coconut Phrase",
+      "match": "Phrase",
+      "clicks": 78,
+      "orders": 4,
+      "spend": 820,
+      "sales": 3200,
+      "action": "Review ACOS"
+    },
+    {
+      "sku": "BV-DF-COMBO500",
+      "term": "dry fruits gift combo 500g",
+      "campaign": "SP | BV Dry Fruits Exact",
+      "match": "Exact",
+      "clicks": 114,
+      "orders": 11,
+      "spend": 1600,
+      "sales": 10400,
+      "action": "Keep / Monitor"
+    }
+  ],
+  "adRecharges": [
+    {
+      "date": "2026-11-01",
+      "channel": "Amazon Ads Wallet",
+      "ref": "TXN-884102",
+      "type": "Recharge",
+      "amount": 25000,
+      "notes": "Monthly ad wallet top-up"
+    },
+    {
+      "date": "2026-11-08",
+      "channel": "Amazon Ads Wallet",
+      "ref": "TXN-885914",
+      "type": "Recharge",
+      "amount": 15000,
+      "notes": "Mid-month boost for Storia Shake"
+    },
+    {
+      "date": "2026-11-18",
+      "channel": "Amazon Ads Wallet",
+      "ref": "TXN-888301",
+      "type": "Recharge",
+      "amount": 10000,
+      "notes": "Combo campaign top-up"
+    },
+    {
+      "date": "2026-11-25",
+      "channel": "D2C / Performance Ads",
+      "ref": "TXN-890112",
+      "type": "Recharge",
+      "amount": 8000,
+      "notes": "Retargeting wallet"
+    }
+  ],
+  "spApi": {
+    "endpoint": "https://sellingpartnerapi-eu.amazon.com",
+    "marketplaceId": "A21TJRUUN4KGV",
+    "sellerId": "A3GIVININAIREX",
+    "webhookUrl": "",
+    "autoSyncEnabled": false,
+    "lastSyncAt": "Not synced yet (Ready)"
+  },
+  "firebase": {
+    "enabled": false,
+    "collectionPath": "ecomnair_workspaces",
+    "docId": "girishpnair",
+    "configJson": ""
+  }
+};
+    const STORAGE_KEY = "ecomnair_givini_v1";
+    const CHANNEL_NAME = "ecomnair_sync_channel";
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    let state = loadState();
+    let activeTab = "dashboard";
+    let highlightSku = null;
+    let parsedCsvRows = [];
+
+    function cloneSeed() {
+      return JSON.parse(JSON.stringify(SEED_DATA));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return mergeWithSeed(parsed);
+        }
+      } catch (e) {}
+      return cloneSeed();
+    }
+
+    function mergeWithSeed(parsed) {
+      const base = cloneSeed();
+      return {
+        ...base,
+        ...parsed,
+        meta: { ...base.meta, ...(parsed.meta || {}) },
+        spApi: { ...base.spApi, ...(parsed.spApi || {}) },
+        firebase: { ...base.firebase, ...(parsed.firebase || {}) },
+        skus: Array.isArray(parsed.skus) && parsed.skus.length ? parsed.skus : base.skus,
+        ledger: Array.isArray(parsed.ledger) && parsed.ledger.length ? parsed.ledger : base.ledger,
+        searchTerms: Array.isArray(parsed.searchTerms) ? parsed.searchTerms : base.searchTerms,
+        adRecharges: Array.isArray(parsed.adRecharges) ? parsed.adRecharges : base.adRecharges
+      };
+    }
+
+    function saveState(broadcast = true) {
+      recomputeLedgerClosings();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (broadcast && bc) {
+        bc.postMessage({ type: "STATE_UPDATE", payload: state });
+      }
+      if (state.firebase && state.firebase.enabled && state.firebase.configJson) {
+        pushToFirestoreIfConfigured();
+      }
+    }
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev.data && ev.data.type === "STATE_UPDATE" && ev.data.payload) {
+          state = mergeWithSeed(ev.data.payload);
+          syncInputsFromState();
+          renderAll();
+          showToast("Synced update from another open tab");
+        }
+      };
+    }
+
+    function recomputeLedgerClosings() {
+      state.ledger.forEach((row) => {
+        row.opening = Number(row.opening) || 0;
+        row.stockIn = Number(row.stockIn) || 0;
+        row.salesOut = Number(row.salesOut) || 0;
+        row.rtoIn = Number(row.rtoIn) || 0;
+        row.damaged = Number(row.damaged) || 0;
+        row.reserved = Number(row.reserved) || 0;
+        row.closing = row.opening + row.stockIn - row.salesOut + row.rtoIn - row.damaged - row.reserved;
+      });
+    }
+
+    function getFinalStockBySku() {
+      recomputeLedgerClosings();
+      const map = {};
+      state.ledger.forEach((row) => {
+        const key = (row.sku || "").trim().toUpperCase();
+        map[key] = (map[key] || 0) + row.closing;
+      });
+      return map;
+    }
+
+    function getTotalFinalStock() {
+      const map = getFinalStockBySku();
+      return Object.values(map).reduce((a, b) => a + b, 0);
+    }
+
+    function computeSkuMetrics(skuRow, finalStockMap) {
+      const key = (skuRow.sku || "").trim().toUpperCase();
+      const finalStock = Object.prototype.hasOwnProperty.call(finalStockMap, key)
+        ? finalStockMap[key]
+        : (Number(skuRow.legacyTotalStock) || 0);
+      const snapshotDiff = finalStock - (Number(skuRow.legacyTotalStock) || 0);
+      const sp = Number(skuRow.sellingPrice) || 0;
+      const cost = Number(skuRow.unitCost) || 0;
+      const fee = Number(skuRow.fbaFee) || 0;
+      const ship = Number(skuRow.shippingFee) || 0;
+      const rtoPct = Number(skuRow.rtoPct) || 0;
+      const adSpend = Number(skuRow.adSpend) || 0;
+      const adSales = Number(skuRow.adSales) || 0;
+      const totalSales = Number(skuRow.totalSales) || 0;
+
+      const estUnits = sp > 0 ? Math.max(1, totalSales / sp) : 1;
+      const rtoLossPerUnit = (rtoPct / 100) * (ship + fee * 0.25);
+      const contributionPerUnit = sp - cost - fee - ship - rtoLossPerUnit;
+      const grossProfit = contributionPerUnit * estUnits;
+      const netProfit = grossProfit - adSpend;
+      const marginPct = totalSales > 0 ? (netProfit / totalSales) * 100 : 0;
+      const actualAcos = adSales > 0 ? (adSpend / adSales) * 100 : (adSpend > 0 ? 999 : 0);
+      const breakEvenAcos = sp > 0 ? Math.max(0, (contributionPerUnit / sp) * 100) : 0;
+
+      let status = "Healthy";
+      let chipClass = "chip-ok";
+      if (netProfit < 0 || (adSales > 0 && actualAcos > breakEvenAcos + 5)) {
+        status = "Bleed / High ACOS";
+        chipClass = "chip-bad";
+      } else if (finalStock <= 75 || rtoPct >= 14) {
+        status = "Watch Stock / RTO";
+        chipClass = "chip-warn";
+      }
+
+      return {
+        finalStock,
+        snapshotDiff,
+        netProfit,
+        marginPct,
+        actualAcos,
+        breakEvenAcos,
+        status,
+        chipClass
+      };
+    }
+
+    function syncInputsFromState() {
+      document.getElementById("inpCompanyName").value = state.meta.companyName || "Givini Trading Company";
+      document.getElementById("inpBrands").value = (state.meta.brands || ["BuenoVida", "Storia"]).join(", ");
+      const slug = state.meta.shareSlug || "girishpnair";
+      document.getElementById("inpShareSlug").value = slug;
+      state.meta.shareUrl = `https://ecomnair.app/${slug}`;
+
+      const brandSel = document.getElementById("selBrandFilter");
+      const currentBrand = brandSel.value || "ALL";
+      const brands = state.meta.brands && state.meta.brands.length ? state.meta.brands : ["BuenoVida", "Storia"];
+      brandSel.innerHTML = `<option value="ALL">All Brands</option>` +
+        brands.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+      if ([...brandSel.options].some((o) => o.value === currentBrand)) {
+        brandSel.value = currentBrand;
+      } else {
+        brandSel.value = "ALL";
+      }
+
+      document.getElementById("hdrAppName").textContent = state.meta.appName || "EcomNair";
+      document.getElementById("hdrSubtitle").textContent = state.meta.subtitle || "Real-Time E-Commerce Command Center (creator Girish P Nair)";
+      document.getElementById("hdrCompanyBadge").textContent = state.meta.companyName || "Givini Trading Company";
+      document.getElementById("hdrBrandsText").textContent = brands.join(", ");
+      document.getElementById("hdrShareUrl").textContent = state.meta.shareUrl;
+      document.title = `${state.meta.appName || "EcomNair"} — ${state.meta.companyName || "Givini Trading Company"}`;
+
+      document.getElementById("fbCollection").value = state.firebase.collectionPath || "ecomnair_workspaces";
+      document.getElementById("fbDocId").value = state.firebase.docId || slug;
+      document.getElementById("fbConfigInput").value = state.firebase.configJson || "";
+      document.getElementById("spEndpoint").value = state.spApi.endpoint || "https://sellingpartnerapi-eu.amazon.com";
+      document.getElementById("spMarketplace").value = state.spApi.marketplaceId || "A21TJRUUN4KGV";
+      document.getElementById("spSellerId").value = state.spApi.sellerId || "A3GIVININAIREX";
+    }
+
+    function updateIdentityFromInputs() {
+      state.meta.companyName = document.getElementById("inpCompanyName").value.trim() || "Givini Trading Company";
+      const rawBrands = document.getElementById("inpBrands").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      state.meta.brands = rawBrands.length ? rawBrands : ["BuenoVida", "Storia"];
+      const cleanSlug = (document.getElementById("inpShareSlug").value.trim() || "girishpnair").replace(/[^a-zA-Z0-9_-]/g, "");
+      state.meta.shareSlug = cleanSlug || "girishpnair";
+      state.meta.shareUrl = `https://ecomnair.app/${state.meta.shareSlug}`;
+      syncInputsFromState();
+      saveState(true);
+      renderDashboard();
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === "tab-" + tabId);
+      });
+      renderAll();
+    }
+
+    function drillToTab(tabId, options = {}) {
+      highlightSku = options.sku || null;
+      if (options.mode) {
+        document.getElementById("skuModeFilter").value = options.mode;
+      }
+      if (options.searchSku) {
+        if (tabId === "sku-master") document.getElementById("skuSearch").value = options.searchSku;
+        if (tabId === "ledger") document.getElementById("ledgerSearch").value = options.searchSku;
+      }
+      switchTab(tabId);
+      setTimeout(() => {
+        const hl = document.querySelector("tr.row-highlight");
+        if (hl) hl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 80);
+    }
+
+    function clearDrillFilters() {
+      highlightSku = null;
+      document.getElementById("skuSearch").value = "";
+      document.getElementById("skuModeFilter").value = "ALL";
+      document.getElementById("ledgerSearch").value = "";
+      renderAll();
+    }
+
+    function getFilteredSkus() {
+      const brandFilter = document.getElementById("selBrandFilter").value;
+      return state.skus.filter((s) => {
+        if (brandFilter !== "ALL" && (s.brand || "").toLowerCase() !== brandFilter.toLowerCase()) return false;
+        return true;
+      });
+    }
+
+    function renderAll() {
+      recomputeLedgerClosings();
+      renderDashboard();
+      renderSkuMaster();
+      renderLedger();
+      renderSearchTerms();
+      renderAdSpend();
+    }
+
+    function renderDashboard() {
+      const finalStockMap = getFinalStockBySku();
+      const filteredSkus = getFilteredSkus();
+
+      const totalSales = filteredSkus.reduce((a, s) => a + (Number(s.totalSales) || 0), 0);
+      const totalAdSpend = filteredSkus.reduce((a, s) => a + (Number(s.adSpend) || 0), 0);
+      const totalAdSales = filteredSkus.reduce((a, s) => a + (Number(s.adSales) || 0), 0);
+      const organicSales = Math.max(0, totalSales - totalAdSales);
+
+      const enriched = filteredSkus.map((s) => ({ raw: s, m: computeSkuMetrics(s, finalStockMap) }));
+      const finalStockSum = enriched.reduce((a, x) => a + x.m.finalStock, 0);
+      const netProfitSum = enriched.reduce((a, x) => a + x.m.netProfit, 0);
+      const avgMargin = totalSales > 0 ? (netProfitSum / totalSales) * 100 : 0;
+      const avgAcos = totalAdSales > 0 ? (totalAdSpend / totalAdSales) * 100 : 0;
+
+      const kpis = [
+        {
+          title: "Final Closing Stock (Ledger)",
+          value: fmtInt(finalStockSum) + " units",
+          sub: "Primary stock source across platforms",
+          hint: "View All-Platform Ledger →",
+          onClick: () => drillToTab("ledger")
+        },
+        {
+          title: "Total Sales",
+          value: fmtINR(totalSales),
+          sub: `Organic: ${fmtINR(organicSales)} • Ad: ${fmtINR(totalAdSales)}`,
+          hint: "View SKU Master →",
+          onClick: () => drillToTab("sku-master")
+        },
+        {
+          title: "Estimated Net Profit",
+          value: fmtINR(netProfitSum),
+          sub: `Net Margin: ${avgMargin.toFixed(1)}%`,
+          hint: "Inspect SKU Margins →",
+          onClick: () => drillToTab("sku-master")
+        },
+        {
+          title: "Ad Spend & ACOS",
+          value: fmtINR(totalAdSpend),
+          sub: `Blended Ad ACOS: ${avgAcos.toFixed(1)}%`,
+          hint: "View Search Terms & Wallet →",
+          onClick: () => drillToTab("search-terms")
+        }
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = kpis.map((k, idx) => `
+        <div class="kpi-card" data-kpi-idx="${idx}">
+          <div class="kpi-title">${escapeHtml(k.title)}</div>
+          <div class="kpi-value">${escapeHtml(k.value)}</div>
+          <div class="kpi-sub">${escapeHtml(k.sub)}</div>
+          <div class="kpi-link-hint">${escapeHtml(k.hint)}</div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("#kpiGrid .kpi-card").forEach((el, idx) => {
+        el.addEventListener("click", kpis[idx].onClick);
+      });
+
+      renderSalesStockChart(enriched);
+      renderFulfillmentChart(enriched);
+
+      const tbody = document.querySelector("#tblWatchlist tbody");
+      tbody.innerHTML = enriched.map(({ raw, m }) => `
+        <tr class="clickable-row" data-sku="${escapeAttr(raw.sku)}">
+          <td><strong>${escapeHtml(raw.sku)}</strong></td>
+          <td>${escapeHtml(raw.name)}</td>
+          <td>${escapeHtml(raw.brand || "-")}</td>
+          <td>${escapeHtml(raw.mode)}</td>
+          <td class="num"><strong>${fmtInt(m.finalStock)}</strong></td>
+          <td class="num">${fmtINR(raw.totalSales)}</td>
+          <td class="num" style="color:${m.netProfit >= 0 ? "var(--ok)" : "var(--bad)"};font-weight:700;">${fmtINR(m.netProfit)}</td>
+          <td class="num">${m.marginPct.toFixed(1)}%</td>
+          <td class="num">${m.actualAcos.toFixed(1)}%</td>
+          <td class="num">${m.breakEvenAcos.toFixed(1)}%</td>
+          <td><span class="status-chip ${m.chipClass}">${escapeHtml(m.status)}</span></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          drillToTab("sku-master", { sku: tr.dataset.sku, searchSku: tr.dataset.sku });
+        });
+      });
+    }
+
+    function renderSalesStockChart(enriched) {
+      const el = document.getElementById("chartSalesStock");
+      if (!enriched.length) {
+        el.innerHTML = `<p class="card-desc">No SKUs match active brand filter.</p>`;
+        return;
+      }
+      const maxSales = Math.max(...enriched.map((x) => Number(x.raw.totalSales) || 0), 1);
+      const maxStock = Math.max(...enriched.map((x) => x.m.finalStock || 0), 1);
+
+      const rowH = 38;
+      const height = enriched.length * rowH + 26;
+      const width = 620;
+      const labelW = 135;
+      const barMaxW = 360;
+
+      const bars = enriched.map(({ raw, m }, i) => {
+        const y = 12 + i * rowH;
+        const salesW = Math.max(4, ((Number(raw.totalSales) || 0) / maxSales) * barMaxW);
+        const stockW = Math.max(4, ((m.finalStock || 0) / maxStock) * (barMaxW * 0.75));
+        return `
+          <g class="svg-clickable" data-sku="${escapeAttr(raw.sku)}">
+            <text x="0" y="${y + 13}" font-size="11.5" font-weight="700" fill="#0f172a">${escapeHtml(raw.sku)}</text>
+            <rect x="${labelW}" y="${y}" width="${salesW.toFixed(1)}" height="11" rx="4" fill="#1d4ed8"></rect>
+            <rect x="${labelW}" y="${y + 13}" width="${stockW.toFixed(1)}" height="10" rx="4" fill="#0d9488"></rect>
+            <text x="${labelW + Math.max(salesW, stockW) + 8}" y="${y + 14}" font-size="11" fill="#334155">
+              ${fmtINR(raw.totalSales)} • ${fmtInt(m.finalStock)}u
+            </text>
+          </g>
+        `;
+      }).join("");
+
+      el.innerHTML = `
+        <div style="display:flex;gap:14px;font-size:0.76rem;margin-bottom:6px;">
+          <span><strong style="color:#1d4ed8;">■</strong> Total Sales (₹)</span>
+          <span><strong style="color:#0d9488;">■</strong> Final Closing Stock (Units)</span>
+        </div>
+        <svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;">${bars}</svg>
+      `;
+
+      el.querySelectorAll("g.svg-clickable").forEach((g) => {
+        g.addEventListener("click", () => {
+          drillToTab("ledger", { sku: g.dataset.sku, searchSku: g.dataset.sku });
+        });
+      });
+    }
+
+    function renderFulfillmentChart(enriched) {
+      const el = document.getElementById("chartFulfillment");
+      const modeTotals = {};
+      enriched.forEach(({ raw, m }) => {
+        const mode = raw.mode || "Standard";
+        if (!modeTotals[mode]) modeTotals[mode] = { stock: 0, sales: 0, count: 0 };
+        modeTotals[mode].stock += m.finalStock;
+        modeTotals[mode].sales += Number(raw.totalSales) || 0;
+        modeTotals[mode].count += 1;
+      });
+      const entries = Object.entries(modeTotals);
+      if (!entries.length) {
+        el.innerHTML = `<p class="card-desc">No fulfillment data available.</p>`;
+        return;
+      }
+      const maxStock = Math.max(...entries.map(([, v]) => v.stock), 1);
+      const width = 620;
+      const rowH = 54;
+      const height = entries.length * rowH + 18;
+      const labelW = 145;
+      const barMaxW = 330;
+
+      const items = entries.map(([mode, v], idx) => {
+        const y = 12 + idx * rowH;
+        const w = Math.max(8, (v.stock / maxStock) * barMaxW);
+        return `
+          <g class="svg-clickable" data-mode="${escapeAttr(mode)}">
+            <text x="0" y="${y + 18}" font-size="12" font-weight="700" fill="#0f172a">${escapeHtml(mode)}</text>
+            <text x="0" y="${y + 33}" font-size="10.5" fill="#64748b">${v.count} SKUs • ${fmtINR(v.sales)}</text>
+            <rect x="${labelW}" y="${y + 8}" width="${w.toFixed(1)}" height="20" rx="6" fill="#2563eb"></rect>
+            <text x="${labelW + w + 10}" y="${y + 22}" font-size="11.5" font-weight="700" fill="#0f172a">${fmtInt(v.stock)} units</text>
+          </g>
+        `;
+      }).join("");
+
+      el.innerHTML = `<svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;">${items}</svg>`;
+      el.querySelectorAll("g.svg-clickable").forEach((g) => {
+        g.addEventListener("click", () => {
+          drillToTab("sku-master", { mode: g.dataset.mode });
+        });
+      });
+    }
+
+    function renderSkuMaster() {
+      const finalStockMap = getFinalStockBySku();
+      const q = (document.getElementById("skuSearch").value || "").trim().toLowerCase();
+      const modeFilter = document.getElementById("skuModeFilter").value;
+      const brandFilter = document.getElementById("selBrandFilter").value;
+
+      const filtered = state.skus.filter((s) => {
+        if (brandFilter !== "ALL" && (s.brand || "").toLowerCase() !== brandFilter.toLowerCase()) return false;
+        if (modeFilter !== "ALL" && s.mode !== modeFilter) return false;
+        if (q) {
+          const hay = `${s.sku} ${s.name} ${s.brand || ""} ${s.mode}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("skuFilterBadge").textContent =
+        `Showing ${filtered.length} of ${state.skus.length} SKUs` + (modeFilter !== "ALL" ? ` • Mode: ${modeFilter}` : "");
+
+      const tbody = document.querySelector("#tblSkuMaster tbody");
+      tbody.innerHTML = filtered.map((s) => {
+        const idx = state.skus.indexOf(s);
+        const m = computeSkuMetrics(s, finalStockMap);
+        const isHl = highlightSku && s.sku.toUpperCase() === highlightSku.toUpperCase();
+        return `
+          <tr class="${isHl ? "row-highlight" : ""}">
+            <td><input type="text" value="${escapeAttr(s.sku)}" onchange="editSku(${idx}, 'sku', this.value)" style="width:125px;" /></td>
+            <td><input type="text" value="${escapeAttr(s.name)}" onchange="editSku(${idx}, 'name', this.value)" style="width:210px;" /></td>
+            <td><input type="text" value="${escapeAttr(s.brand || "")}" onchange="editSku(${idx}, 'brand', this.value)" style="width:95px;" /></td>
+            <td>
+              <select onchange="editSku(${idx}, 'mode', this.value)">
+                ${["FBA Only", "FBA + Easy Ship", "Easy Ship Only"].map((opt) =>
+                  `<option value="${opt}" ${s.mode === opt ? "selected" : ""}>${opt}</option>`
+                ).join("")}
+              </select>
+            </td>
+            <td class="num"><input type="number" value="${s.unitCost}" onchange="editSku(${idx}, 'unitCost', this.value)" style="width:76px;" /></td>
+            <td class="num"><input type="number" value="${s.sellingPrice}" onchange="editSku(${idx}, 'sellingPrice', this.value)" style="width:76px;" /></td>
+            <td class="num"><input type="number" value="${s.fbaFee}" onchange="editSku(${idx}, 'fbaFee', this.value)" style="width:70px;" /></td>
+            <td class="num"><input type="number" value="${s.shippingFee}" onchange="editSku(${idx}, 'shippingFee', this.value)" style="width:70px;" /></td>
+            <td class="num"><input type="number" step="0.1" value="${s.rtoPct}" onchange="editSku(${idx}, 'rtoPct', this.value)" style="width:66px;" /></td>
+            <td class="num"><input type="number" value="${s.adSpend}" onchange="editSku(${idx}, 'adSpend', this.value)" style="width:82px;" /></td>
+            <td class="num"><input type="number" value="${s.adSales}" onchange="editSku(${idx}, 'adSales', this.value)" style="width:86px;" /></td>
+            <td class="num"><input type="number" value="${s.totalSales}" onchange="editSku(${idx}, 'totalSales', this.value)" style="width:92px;" /></td>
+            <td class="num"><strong>${fmtInt(m.finalStock)}</strong></td>
+            <td class="num" style="color:${m.snapshotDiff === 0 ? "var(--muted)" : "var(--warn)"};">${m.snapshotDiff >= 0 ? "+" : ""}${fmtInt(m.snapshotDiff)}</td>
+            <td class="num" style="font-weight:700;color:${m.marginPct >= 0 ? "var(--ok)" : "var(--bad)"};">${m.marginPct.toFixed(1)}%</td>
+            <td><button class="btn-sm btn-danger" onclick="deleteSku(${idx})">Delete</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function editSku(idx, field, val) {
+      if (!state.skus[idx]) return;
+      const numericFields = ["unitCost", "sellingPrice", "fbaFee", "shippingFee", "rtoPct", "adSpend", "adSales", "totalSales", "legacyTotalStock"];
+      state.skus[idx][field] = numericFields.includes(field) ? (Number(val) || 0) : val;
+      saveState(true);
+      renderDashboard();
+      renderSkuMaster();
+    }
+
+    function addSkuRow() {
+      const defaultBrand = (state.meta.brands && state.meta.brands[0]) || "BuenoVida";
+      const code = "NEW-SKU-" + (state.skus.length + 1);
+      state.skus.push({
+        sku: code,
+        name: "New Product SKU",
+        brand: defaultBrand,
+        mode: "FBA Only",
+        unitCost: 250,
+        sellingPrice: 599,
+        fbaFee: 65,
+        shippingFee: 45,
+        rtoPct: 8,
+        adSpend: 0,
+        adSales: 0,
+        totalSales: 0,
+        legacyTotalStock: 0,
+        syncMode: "ledger_primary"
+      });
+      state.ledger.push({
+        sku: code,
+        name: "New Product SKU",
+        platforms: "Amazon FBA",
+        opening: 50,
+        stockIn: 0,
+        salesOut: 0,
+        rtoIn: 0,
+        damaged: 0,
+        reserved: 0,
+        closing: 50
+      });
+      saveState(true);
+      renderAll();
+      showToast("Added new SKU & matching Ledger row");
+    }
+
+    function deleteSku(idx) {
+      if (!state.skus[idx]) return;
+      state.skus.splice(idx, 1);
+      saveState(true);
+      renderAll();
+      showToast("SKU row removed");
+    }
+
+    function renderLedger() {
+      recomputeLedgerClosings();
+      const q = (document.getElementById("ledgerSearch").value || "").trim().toLowerCase();
+      const filtered = state.ledger.filter((r) => {
+        if (!q) return true;
+        return `${r.sku} ${r.name} ${r.platforms}`.toLowerCase().includes(q);
+      });
+
+      const totalClosingAll = getTotalFinalStock();
+      const filteredClosing = filtered.reduce((a, r) => a + r.closing, 0);
+      document.getElementById("ledgerTotalSummary").textContent =
+        `Final Closing Stock (All SKUs): ${fmtInt(totalClosingAll)} units` + (q ? ` • Filtered: ${fmtInt(filteredClosing)} units` : "");
+
+      const tbody = document.querySelector("#tblLedger tbody");
+      tbody.innerHTML = filtered.map((r) => {
+        const idx = state.ledger.indexOf(r);
+        const isHl = highlightSku && r.sku.toUpperCase() === highlightSku.toUpperCase();
+        return `
+          <tr class="${isHl ? "row-highlight" : ""}">
+            <td><input type="text" value="${escapeAttr(r.sku)}" onchange="editLedger(${idx}, 'sku', this.value)" style="width:125px;" /></td>
+            <td><input type="text" value="${escapeAttr(r.name)}" onchange="editLedger(${idx}, 'name', this.value)" style="width:205px;" /></td>
+            <td><input type="text" value="${escapeAttr(r.platforms)}" onchange="editLedger(${idx}, 'platforms', this.value)" style="width:170px;" /></td>
+            <td class="num"><input type="number" value="${r.opening}" onchange="editLedger(${idx}, 'opening', this.value)" style="width:74px;" /></td>
+            <td class="num"><input type="number" value="${r.stockIn}" onchange="editLedger(${idx}, 'stockIn', this.value)" style="width:74px;" /></td>
+            <td class="num"><input type="number" value="${r.salesOut}" onchange="editLedger(${idx}, 'salesOut', this.value)" style="width:74px;" /></td>
+            <td class="num"><input type="number" value="${r.rtoIn}" onchange="editLedger(${idx}, 'rtoIn', this.value)" style="width:70px;" /></td>
+            <td class="num"><input type="number" value="${r.damaged}" onchange="editLedger(${idx}, 'damaged', this.value)" style="width:70px;" /></td>
+            <td class="num"><input type="number" value="${r.reserved}" onchange="editLedger(${idx}, 'reserved', this.value)" style="width:70px;" /></td>
+            <td class="num"><strong style="color:var(--ok);font-size:0.9rem;">${fmtInt(r.closing)}</strong></td>
+            <td><button class="btn-sm btn-danger" onclick="deleteLedger(${idx})">Delete</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function editLedger(idx, field, val) {
+      if (!state.ledger[idx]) return;
+      const numFields = ["opening", "stockIn", "salesOut", "rtoIn", "damaged", "reserved"];
+      state.ledger[idx][field] = numFields.includes(field) ? (Number(val) || 0) : val;
+      saveState(true);
+      renderAll();
+    }
+
+    function addLedgerRow() {
+      state.ledger.push({
+        sku: "SKU-" + (state.ledger.length + 1),
+        name: "Ledger Item",
+        platforms: "Amazon FBA + Easy Ship",
+        opening: 100,
+        stockIn: 20,
+        salesOut: 15,
+        rtoIn: 2,
+        damaged: 0,
+        reserved: 5,
+        closing: 102
+      });
+      saveState(true);
+      renderAll();
+      showToast("Added ledger row");
+    }
+
+    function deleteLedger(idx) {
+      if (!state.ledger[idx]) return;
+      state.ledger.splice(idx, 1);
+      saveState(true);
+      renderAll();
+      showToast("Ledger row deleted");
+    }
+
+    function renderSearchTerms() {
+      const tbody = document.querySelector("#tblSearchTerms tbody");
+      tbody.innerHTML = state.searchTerms.map((t, idx) => {
+        const spend = Number(t.spend) || 0;
+        const sales = Number(t.sales) || 0;
+        const acos = sales > 0 ? (spend / sales) * 100 : (spend > 0 ? 999 : 0);
+        return `
+          <tr>
+            <td><input type="text" value="${escapeAttr(t.sku)}" onchange="editSearchTerm(${idx}, 'sku', this.value)" style="width:120px;" /></td>
+            <td><input type="text" value="${escapeAttr(t.term)}" onchange="editSearchTerm(${idx}, 'term', this.value)" style="width:190px;" /></td>
+            <td><input type="text" value="${escapeAttr(t.campaign)}" onchange="editSearchTerm(${idx}, 'campaign', this.value)" style="width:170px;" /></td>
+            <td>
+              <select onchange="editSearchTerm(${idx}, 'match', this.value)">
+                ${["Exact", "Phrase", "Broad"].map((m) => `<option value="${m}" ${t.match === m ? "selected" : ""}>${m}</option>`).join("")}
+              </select>
+            </td>
+            <td class="num"><input type="number" value="${t.clicks}" onchange="editSearchTerm(${idx}, 'clicks', this.value)" style="width:72px;" /></td>
+            <td class="num"><input type="number" value="${t.orders}" onchange="editSearchTerm(${idx}, 'orders', this.value)" style="width:70px;" /></td>
+            <td class="num"><input type="number" value="${t.spend}" onchange="editSearchTerm(${idx}, 'spend', this.value)" style="width:82px;" /></td>
+            <td class="num"><input type="number" value="${t.sales}" onchange="editSearchTerm(${idx}, 'sales', this.value)" style="width:88px;" /></td>
+            <td class="num" style="font-weight:700;color:${acos <= 25 ? "var(--ok)" : "var(--bad)"};">${acos.toFixed(1)}%</td>
+            <td><input type="text" value="${escapeAttr(t.action)}" onchange="editSearchTerm(${idx}, 'action', this.value)" style="width:155px;" /></td>
+            <td><button class="btn-sm btn-danger" onclick="deleteSearchTerm(${idx})">Delete</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function editSearchTerm(idx, field, val) {
+      if (!state.searchTerms[idx]) return;
+      const numFields = ["clicks", "orders", "spend", "sales"];
+      state.searchTerms[idx][field] = numFields.includes(field) ? (Number(val) || 0) : val;
+      saveState(true);
+      renderSearchTerms();
+    }
+
+    function addSearchTermRow() {
+      state.searchTerms.push({
+        sku: state.skus[0] ? state.skus[0].sku : "BV-LB-SINGLE",
+        term: "new search keyword",
+        campaign: "SP | Exact Campaign",
+        match: "Exact",
+        clicks: 25,
+        orders: 2,
+        spend: 240,
+        sales: 1400,
+        action: "Monitor"
+      });
+      saveState(true);
+      renderSearchTerms();
+    }
+
+    function deleteSearchTerm(idx) {
+      state.searchTerms.splice(idx, 1);
+      saveState(true);
+      renderSearchTerms();
+    }
+
+    function renderAdSpend() {
+      const totalRecharged = state.adRecharges.reduce((a, r) => a + (Number(r.amount) || 0), 0);
+      const totalSkuAdSpend = state.skus.reduce((a, s) => a + (Number(s.adSpend) || 0), 0);
+      const balance = totalRecharged - totalSkuAdSpend;
+
+      document.getElementById("adWalletKpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-title">Total Ad Wallet Recharges</div>
+          <div class="kpi-value">${fmtINR(totalRecharged)}</div>
+          <div class="kpi-sub">${state.adRecharges.length} recharge entries</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Total SKU Ad Spend Burn</div>
+          <div class="kpi-value">${fmtINR(totalSkuAdSpend)}</div>
+          <div class="kpi-sub">Synced from SKU Master ad spend</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Estimated Wallet Balance</div>
+          <div class="kpi-value" style="color:${balance >= 0 ? "var(--ok)" : "var(--bad)"};">${fmtINR(balance)}</div>
+          <div class="kpi-sub">Recharges minus SKU ad spend</div>
+        </div>
+      `;
+
+      const tbody = document.querySelector("#tblAdRecharge tbody");
+      tbody.innerHTML = state.adRecharges.map((r, idx) => `
+        <tr>
+          <td><input type="date" value="${escapeAttr(r.date)}" onchange="editAdRecharge(${idx}, 'date', this.value)" /></td>
+          <td><input type="text" value="${escapeAttr(r.channel)}" onchange="editAdRecharge(${idx}, 'channel', this.value)" style="width:170px;" /></td>
+          <td><input type="text" value="${escapeAttr(r.ref)}" onchange="editAdRecharge(${idx}, 'ref', this.value)" style="width:125px;" /></td>
+          <td>
+            <select onchange="editAdRecharge(${idx}, 'type', this.value)">
+              ${["Recharge", "Bonus Credit", "Adjustment"].map((tp) => `<option value="${tp}" ${r.type === tp ? "selected" : ""}>${tp}</option>`).join("")}
+            </select>
+          </td>
+          <td class="num"><input type="number" value="${r.amount}" onchange="editAdRecharge(${idx}, 'amount', this.value)" style="width:105px;" /></td>
+          <td><input type="text" value="${escapeAttr(r.notes)}" onchange="editAdRecharge(${idx}, 'notes', this.value)" style="width:210px;" /></td>
+          <td><button class="btn-sm btn-danger" onclick="deleteAdRecharge(${idx})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function editAdRecharge(idx, field, val) {
+      if (!state.adRecharges[idx]) return;
+      state.adRecharges[idx][field] = field === "amount" ? (Number(val) || 0) : val;
+      saveState(true);
+      renderAdSpend();
+    }
+
+    function addAdRechargeRow() {
+      state.adRecharges.push({
+        date: new Date().toISOString().slice(0, 10),
+        channel: "Amazon Ads Wallet",
+        ref: "TXN-" + Math.floor(100000 + Math.random() * 900000),
+        type: "Recharge",
+        amount: 10000,
+        notes: "Manual wallet top-up"
+      });
+      saveState(true);
+      renderAdSpend();
+    }
+
+    function deleteAdRecharge(idx) {
+      state.adRecharges.splice(idx, 1);
+      saveState(true);
+      renderAdSpend();
+    }
+
+    function openCsvModal() {
+      parsedCsvRows = [];
+      document.getElementById("csvRawInput").value = "";
+      document.getElementById("csvPreviewBox").innerHTML = "";
+      openModal("csvModal");
+    }
+
+    function handleCsvFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("csvRawInput").value = reader.result || "";
+        previewCsvText();
+      };
+      reader.readAsText(file);
+    }
+
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function previewCsvText() {
+      const text = (document.getElementById("csvRawInput").value || "").trim();
+      const box = document.getElementById("csvPreviewBox");
+      if (!text) {
+        parsedCsvRows = [];
+        box.innerHTML = "";
+        return;
+      }
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (lines.length < 2) {
+        parsedCsvRows = [];
+        box.innerHTML = `<p class="card-desc">Include a header row and at least one data row.</p>`;
+        return;
+      }
+      const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+      parsedCsvRows = lines.slice(1).map((line) => {
+        const vals = parseCsvLine(line);
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] !== undefined ? vals[i] : ""; });
+        return obj;
+      });
+      box.innerHTML = `<p style="font-size:0.8rem;font-weight:700;color:var(--ok);">Preview ready: ${parsedCsvRows.length} row(s) detected.</p>`;
+    }
+
+    function applyCsvImport() {
+      if (!parsedCsvRows.length) {
+        showToast("No valid CSV rows to import");
+        return;
+      }
+      const target = document.getElementById("csvTargetType").value;
+      if (target === "skus") {
+        parsedCsvRows.forEach((r) => {
+          state.skus.push({
+            sku: r.skucode || r.sku || "SKU-IMP",
+            name: r.productname || r.name || "Imported SKU",
+            brand: r.brand || ((state.meta.brands && state.meta.brands[0]) || "BuenoVida"),
+            mode: r.fulfillmentmode || r.mode || "FBA Only",
+            unitCost: Number(r.unitcost || r.cost || 0) || 0,
+            sellingPrice: Number(r.sellingprice || r.price || 0) || 0,
+            fbaFee: Number(r.fbaeasyshipfee || r.fbafee || 0) || 0,
+            shippingFee: Number(r.shippingfee || r.shipfee || 0) || 0,
+            rtoPct: Number(r.rto || r.rtopct || 0) || 0,
+            adSpend: Number(r.adspend || 0) || 0,
+            adSales: Number(r.adsales || 0) || 0,
+            totalSales: Number(r.totalsales || r.sales || 0) || 0,
+            legacyTotalStock: Number(r.totalstock || r.stock || 0) || 0,
+            syncMode: "ledger_primary"
+          });
+        });
+      } else if (target === "ledger") {
+        parsedCsvRows.forEach((r) => {
+          state.ledger.push({
+            sku: r.skucode || r.sku || "SKU-LED",
+            name: r.productname || r.name || "Ledger Row",
+            platforms: r.platforms || r.platform || "Amazon FBA",
+            opening: Number(r.openingstock || r.opening || 0) || 0,
+            stockIn: Number(r.stockin || 0) || 0,
+            salesOut: Number(r.salesoutunits || r.salesout || 0) || 0,
+            rtoIn: Number(r.rtoin || 0) || 0,
+            damaged: Number(r.damaged || 0) || 0,
+            reserved: Number(r.reserved || 0) || 0,
+            closing: 0
+          });
+        });
+      } else if (target === "searchTerms") {
+        parsedCsvRows.forEach((r) => {
+          state.searchTerms.push({
+            sku: r.skucode || r.sku || "BV-LB-SINGLE",
+            term: r.searchterm || r.term || "keyword",
+            campaign: r.campaign || "SP Campaign",
+            match: r.matchtype || r.match || "Exact",
+            clicks: Number(r.clicks || 0) || 0,
+            orders: Number(r.orders || 0) || 0,
+            spend: Number(r.spend || 0) || 0,
+            sales: Number(r.sales || 0) || 0,
+            action: r.recommendedaction || r.action || "Review"
+          });
+        });
+      } else if (target === "adRecharges") {
+        parsedCsvRows.forEach((r) => {
+          state.adRecharges.push({
+            date: r.date || new Date().toISOString().slice(0, 10),
+            channel: r.channel || "Amazon Ads Wallet",
+            ref: r.ref || r.referenceid || "TXN-IMP",
+            type: r.type || "Recharge",
+            amount: Number(r.amount || 0) || 0,
+            notes: r.notes || ""
+          });
+        });
+      }
+      saveState(true);
+      renderAll();
+      closeModal("csvModal");
+      showToast(`Imported ${parsedCsvRows.length} rows into ${target}`);
+    }
+
+    function downloadFile(filename, mime, content) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function toCsv(rows) {
+      if (!rows.length) return "";
+      const keys = Object.keys(rows[0]);
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      return [keys.map(esc).join(","), ...rows.map((r) => keys.map((k) => esc(r[k])).join(","))].join("\n");
+    }
+
+    function exportActiveTabCSV() {
+      const slug = state.meta.shareSlug || "girishpnair";
+      if (activeTab === "ledger") {
+        downloadFile(`ecomnair-${slug}-ledger.csv`, "text/csv;charset=utf-8;", toCsv(state.ledger));
+      } else if (activeTab === "search-terms") {
+        downloadFile(`ecomnair-${slug}-search-terms.csv`, "text/csv;charset=utf-8;", toCsv(state.searchTerms));
+      } else if (activeTab === "ad-spend") {
+        downloadFile(`ecomnair-${slug}-ad-recharges.csv`, "text/csv;charset=utf-8;", toCsv(state.adRecharges));
+      } else {
+        const finalMap = getFinalStockBySku();
+        const rows = state.skus.map((s) => {
+          const m = computeSkuMetrics(s, finalMap);
+          return {
+            sku: s.sku,
+            name: s.name,
+            brand: s.brand,
+            mode: s.mode,
+            unitCost: s.unitCost,
+            sellingPrice: s.sellingPrice,
+            finalStockLedger: m.finalStock,
+            totalSales: s.totalSales,
+            netProfit: Math.round(m.netProfit),
+            netMarginPct: m.marginPct.toFixed(1)
+          };
+        });
+        downloadFile(`ecomnair-${slug}-sku-master.csv`, "text/csv;charset=utf-8;", toCsv(rows));
+      }
+      showToast("CSV exported");
+    }
+
+    function exportAllExcel() {
+      recomputeLedgerClosings();
+      const finalMap = getFinalStockBySku();
+      const skuRowsHtml = state.skus.map((s) => {
+        const m = computeSkuMetrics(s, finalMap);
+        return `<tr><td>${escapeHtml(s.sku)}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.brand)}</td><td>${escapeHtml(s.mode)}</td><td>${s.unitCost}</td><td>${s.sellingPrice}</td><td>${s.totalSales}</td><td>${m.finalStock}</td><td>${Math.round(m.netProfit)}</td></tr>`;
+      }).join("");
+      const ledRowsHtml = state.ledger.map((r) =>
+        `<tr><td>${escapeHtml(r.sku)}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.platforms)}</td><td>${r.opening}</td><td>${r.stockIn}</td><td>${r.salesOut}</td><td>${r.rtoIn}</td><td>${r.damaged}</td><td>${r.reserved}</td><td>${r.closing}</td></tr>`
+      ).join("");
+
+      const xlsHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8" /></head>
+        <body>
+          <h3>${escapeHtml(state.meta.companyName)} — EcomNair Export</h3>
+          <table border="1">
+            <tr><th>SKU</th><th>Product</th><th>Brand</th><th>Mode</th><th>Cost</th><th>Price</th><th>Sales</th><th>Final Stock (Ledger)</th><th>Net Profit</th></tr>
+            ${skuRowsHtml}
+          </table>
+          <br/>
+          <table border="1">
+            <tr><th>SKU</th><th>Product</th><th>Platforms</th><th>Opening</th><th>Stock In</th><th>Sales Out</th><th>RTO In</th><th>Damaged</th><th>Reserved</th><th>Closing Stock</th></tr>
+            ${ledRowsHtml}
+          </table>
+        </body></html>
+      `;
+      downloadFile(`EcomNair-${state.meta.shareSlug || "girishpnair"}.xls`, "application/vnd.ms-excel", xlsHtml);
+      showToast("Excel (.xls) workbook exported");
+    }
+
+    function saveFirebaseConfig() {
+      const col = document.getElementById("fbCollection").value.trim() || "ecomnair_workspaces";
+      const docId = document.getElementById("fbDocId").value.trim() || state.meta.shareSlug || "girishpnair";
+      const cfgText = document.getElementById("fbConfigInput").value.trim();
+      if (!cfgText) {
+        state.firebase = { enabled: false, collectionPath: col, docId, configJson: "" };
+        saveState(true);
+        showToast("Firebase config cleared (using local + multi-tab sync)");
+        return;
+      }
+      try {
+        JSON.parse(cfgText);
+        state.firebase = { enabled: true, collectionPath: col, docId, configJson: cfgText };
+        document.getElementById("firestoreRulesBox").textContent =
+`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /${col}/{workspaceId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}`;
+        saveState(true);
+        document.getElementById("syncStatusText").textContent = `Firebase Config Saved (${col}/${docId})`;
+        showToast("Firebase configuration saved");
+      } catch (e) {
+        showToast("Invalid JSON in Firebase config");
+      }
+    }
+
+    function pushToFirestoreIfConfigured() {
+      try {
+        const cfg = JSON.parse(state.firebase.configJson);
+        if (cfg && cfg.projectId) {
+          document.getElementById("hdrSyncBadge").textContent = `Cloud Ready: ${cfg.projectId}`;
+        }
+      } catch (e) {}
+    }
+
+    function copyFirestoreRules() {
+      const txt = document.getElementById("firestoreRulesBox").textContent;
+      navigator.clipboard?.writeText(txt).then(() => showToast("Firestore rules copied"));
+    }
+
+    function applySpApiPayload() {
+      state.spApi.endpoint = document.getElementById("spEndpoint").value.trim();
+      state.spApi.marketplaceId = document.getElementById("spMarketplace").value.trim();
+      state.spApi.sellerId = document.getElementById("spSellerId").value.trim();
+      const raw = document.getElementById("spPayloadInput").value.trim();
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) throw new Error("Expected array");
+        arr.forEach((item) => {
+          const code = (item.sku || "").trim().toUpperCase();
+          const skuObj = state.skus.find((s) => s.sku.toUpperCase() === code);
+          if (skuObj) {
+            skuObj.adSpend = (Number(skuObj.adSpend) || 0) + (Number(item.adSpendDelta) || 0);
+            skuObj.adSales = (Number(skuObj.adSales) || 0) + (Number(item.adSalesDelta) || 0);
+            skuObj.totalSales = (Number(skuObj.totalSales) || 0) + (Number(item.totalSalesDelta) || 0);
+          }
+          const ledObj = state.ledger.find((l) => l.sku.toUpperCase() === code);
+          if (ledObj) {
+            ledObj.salesOut = (Number(ledObj.salesOut) || 0) + (Number(item.salesOutDelta) || 0);
+            ledObj.stockIn = (Number(ledObj.stockIn) || 0) + (Number(item.stockInDelta) || 0);
+          }
+        });
+        state.spApi.lastSyncAt = new Date().toLocaleString();
+        saveState(true);
+        renderAll();
+        closeModal("syncModal");
+        showToast("SP-API delta payload applied to SKU Master & Ledger");
+      } catch (e) {
+        showToast("Invalid SP-API JSON payload");
+      }
+    }
+
+    function copyShareLink() {
+      const url = state.meta.shareUrl || "https://ecomnair.app/girishpnair";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast("Copied share link: " + url)).catch(() => showToast(url));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function fmtINR(n) {
+      const val = Number(n) || 0;
+      return "₹" + Math.round(val).toLocaleString("en-IN");
+    }
+
+    function fmtInt(n) {
+      return Math.round(Number(n) || 0).toLocaleString("en-IN");
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/'/g, "&#39;");
+    }
+
+    syncInputsFromState();
+    saveState(false);
+    renderAll();
+  </script>
+</body>
+</html>
